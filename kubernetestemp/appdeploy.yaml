@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vproapp-deployment
+  labels:
+    app: vproapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: vproapp
+  template:
+    metadata:
+      labels:
+        app: vproapp
+    spec:
+      containers:
+      - name: vproapp
+        image: rasimfurkan/myapp
+        ports:
+        - containerPort: 8080
+        env:
+        - name: DB_HOST
+          value: "vprodb"
+        - name: DB_PORT
+          value: "3306"
+        - name: DB_NAME
+          value: "accounts"
+        - name: MEMCACHED_HOST
+          value: "vprocache01"
+        - name: MEMCACHED_PORT
+          value: "11211"
+        - name: RABBITMQ_HOST
+          value: "vpromq01"
+        - name: RABBITMQ_PORT
+          value: "5672"
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: vprofile-secret
+              key: db-password

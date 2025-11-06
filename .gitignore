@@ -1,0 +1,51 @@
+# Kubernetes
+*.kubeconfig
+kubeconfig*
+.kube/
+
+# Secrets & Credentials
+*.pem
+*.key
+*.crt
+secrets/
+credentials/
+
+# Helm
+.helm/
+charts/*.tgz
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Docker
+.env
+docker-compose.override.yml
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local data
+data/
+mysql-data/
+volumes/
+
+# Backup files
+*.bak
+*.backup
+
+# Temporary files
+*.tmp
+*.temp
